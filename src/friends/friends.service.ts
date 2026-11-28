@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PushService } from '../push/push.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
-const friendSelect = { id: true, username: true, email: true, avatar: true };
+const friendSelect = { id: true, username: true, email: true, avatar: true } as const;
 
 interface FriendUser {
   id: number;

@@ -58,6 +58,40 @@ export class EmailService {
     );
   }
 
+  async sendPaymentConfirmationEmail(email: string, name: string, planName: string) {
+    const frontendUrl = this.config.get<string>('FRONTEND_URL');
+
+    await this.sendEmail(
+      email,
+      'Pagamento confirmado - Archv Rooms',
+      `<div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
+        <h2>Pagamento confirmado!</h2>
+        <p>Olá, ${name}! Seu pagamento foi confirmado com sucesso.</p>
+        <p>Plano ativado: <strong>${planName}</strong></p>
+        <p>Agora você tem acesso completo aos jogos do seu plano:</p>
+        <a href="${frontendUrl}/library" style="display:inline-block;padding:12px 24px;background-color:#7c3aed;color:#fff;text-decoration:none;border-radius:6px;margin:16px 0;">Jogar agora</a>
+        <p>Se precisar de ajuda, entre em contato: contatoarchvrooms@gmail.com</p>
+      </div>`,
+    );
+  }
+
+  async sendDonationEmail(email: string, name: string, amount: string) {
+    const frontendUrl = this.config.get<string>('FRONTEND_URL');
+
+    await this.sendEmail(
+      email,
+      'Obrigado pela sua doação - Archv Rooms',
+      `<div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
+        <h2>Obrigado, ${name}!</h2>
+        <p>Recebemos sua doação de <strong>R$ ${amount}</strong> com sucesso.</p>
+        <p>Seu apoio é fundamental para manter o Archv Rooms vivo e crescendo.</p>
+        <p>Cada contribuição nos ajuda a trazer mais jogos, melhorias e novidades para a plataforma.</p>
+        <a href="${frontendUrl}" style="display:inline-block;padding:12px 24px;background-color:#7c3aed;color:#fff;text-decoration:none;border-radius:6px;margin:16px 0;">Voltar ao Archv Rooms</a>
+        <p>Se precisar de ajuda, entre em contato: contatoarchvrooms@gmail.com</p>
+      </div>`,
+    );
+  }
+
   async sendWelcomeEmail(email: string, name: string) {
     const frontendUrl = this.config.get<string>('FRONTEND_URL');
 
