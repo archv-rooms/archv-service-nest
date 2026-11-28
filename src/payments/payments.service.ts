@@ -158,7 +158,7 @@ export class PaymentsService {
         userId: Number(userId),
         subscriptionId: subscription.id,
         mpPaymentId: String(paymentId),
-        amount: payment.transaction_amount,
+        amount: payment.transaction_amount ?? 0,
         status: payment.status,
         method: payment.payment_type_id,
         description: payment.description || null,
