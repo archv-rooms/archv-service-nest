@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PushService } from '../push/push.service';
 import { RealtimeGateway } from '../realtime/realtime.gateway';
 
-const userSelect = { id: true, name: true, username: true, avatar: true } as const;
+const userSelect = { id: true, name: true, username: true, avatar: true };
 
 @Injectable()
 export class ChatService {

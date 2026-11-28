@@ -14,11 +14,6 @@ import { SavesModule } from './saves/saves.module';
 import { LeaderboardModule } from './leaderboard/leaderboard.module';
 import { FriendsModule } from './friends/friends.module';
 import { ChatModule } from './chat/chat.module';
-import { AdminModule } from './admin/admin.module';
-import { ThemeModule } from './theme/theme.module';
-import { PlansModule } from './plans/plans.module';
-import { UploadModule } from './upload/upload.module';
-import { PaymentsModule } from './payments/payments.module';
 
 @Module({
   imports: [
@@ -36,11 +31,6 @@ import { PaymentsModule } from './payments/payments.module';
     LeaderboardModule,
     FriendsModule,
     ChatModule,
-    AdminModule,
-    ThemeModule,
-    PlansModule,
-    UploadModule,
-    PaymentsModule,
   ],
   controllers: [AppController],
 })
